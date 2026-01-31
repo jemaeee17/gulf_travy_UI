@@ -1,0 +1,12 @@
+{
+    "nav": {
+        "home": "الرئيسية",
+        "about_us": "معلومات عنا",
+        "services": "خدماتنا",
+        "chauffeur_service": "خدمة السائق",
+        "travel_management": "إدارة السفر",
+        "close_protection": "الحماية الشخصية",
+        "event_management": "إدارة الفعاليات",
+        "contact_us": "اتصل بنا"
+    }
+}

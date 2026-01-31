@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="font-sans">
+
+    <!-- Navbar -->
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full flex justify-center z-50">
+        <div class="bg-[#092940]/80 backdrop-blur-md text-[#A7977B] shadow-lg mt-4 mx-4 rounded-full w-full max-w-6xl">
+            <div class="flex justify-between items-center px-6 py-3">
+
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#">
+                        <img src="./assets/gulf_travy_logo.png" alt="Gulf Traveler Logo" class="h-10 w-auto">
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a id="home-link" href="#" class="hover:text-white transition">Home</a>
+                    <a id="about-link" href="#about" class="hover:text-[#A7977B]">About Us</a>
+
+                    <!-- Services Dropdown -->
+                    <div class="relative group">
+                        <button id="services-btn" class="flex items-center hover:text-white focus:outline-none">
+                            Services
+                            <svg class="w-4 h-4 ml-1 transition-transform" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="services-dropdown" class="hidden group-hover:block absolute left-1/2 -translate-x-1/2 mt-2 w-48
+                               bg-white/90 backdrop-blur-sm text-[#092940] rounded-lg shadow-lg z-50">
+                            <a href="chauffeur-service.html"
+                                class="block px-4 py-2 hover:bg-[#A7977B] hover:text-black">Chauffeur Service</a>
+                            <a href="travel-mngt.html"
+                                class="block px-4 py-2 hover:bg-[#A7977B] hover:text-black">Travel Management</a>
+                            <a href="close-protect.html"
+                                class="block px-4 py-2 hover:bg-[#A7977B] hover:text-black">Close Protection</a>
+                            <a href="event-mngt.html" class="block px-4 py-2 hover:bg-[#A7977B] hover:text-black">Event
+                                Management</a>
+                        </div>
+                    </div>
+
+                    <a id="contact-link" href="contact-us.html" class="hover:text-white transition">Contact Us</a>
+
+                    <!-- 🌐 Language Dropdown (Desktop) -->
+                    <div class="relative group">
+                        <button id="lang-btn"
+                            class="flex items-center gap-2 hover:text-white focus:outline-none transition">
+                            <!-- Globe Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.05 12h19.9M12 2.05v19.9" />
+                            </svg>
+                            <span class="font-medium">Lang</span>
+                            <!-- Dropdown Arrow -->
+                            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Language Options -->
+                        <div id="lang-dropdown" class="hidden group-hover:flex flex-col absolute right-0 top-full mt-1 w-40
+            bg-white/90 backdrop-blur-sm text-[#092940] rounded-lg shadow-lg z-50
+            pointer-events-auto">
+                            <button id="lang-en"
+                                class="flex items-center w-full px-4 py-2 hover:bg-[#A7977B] hover:text-black gap-2">
+                                🇺🇸 English
+                            </button>
+                            <button id="lang-ar"
+                                class="flex items-center w-full px-4 py-2 hover:bg-[#A7977B] hover:text-black gap-2">
+                                🇸🇦 العربية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-[#092940]/90 backdrop-blur-md rounded-b-2xl">
+                <a href="#" class="block px-4 py-2 hover:bg-[#A7977B] hover:text-black">Home</a>
+                <a href="#about" class="block px-4 py-2 hover:bg-gray-700">About Us</a>
+
+                <!-- Services Dropdown (Mobile) -->
+                <div class="border-t border-gray-700">
+                    <button id="mobile-dropdown-btn"
+                        class="w-full flex justify-between items-center px-4 py-2 hover:bg-[#A7977B] hover:text-black">
+                        Services
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div id="mobile-dropdown" class="hidden bg-[#092940]/95 backdrop-blur-md">
+                        <a href="chauffeur-service.html"
+                            class="block px-6 py-2 hover:bg-[#A7977B] hover:text-black">Chauffeur Service</a>
+                        <a href="travel-mngt.html" class="block px-6 py-2 hover:bg-[#A7977B] hover:text-black">Travel
+                            Management</a>
+                        <a href="close-protect.html" class="block px-6 py-2 hover:bg-[#A7977B] hover:text-black">Close
+                            Protection</a>
+                        <a href="event-mngt.html" class="block px-6 py-2 hover:bg-[#A7977B] hover:text-black">Event
+                            Management</a>
+                    </div>
+                </div>
+
+                <a href="contact-us.html" class="block px-4 py-2 hover:bg-[#A7977B] hover:text-black">Contact Us</a>
+
+                <!-- 🌐 Language Dropdown (Mobile) -->
+                <div class="relative group">
+                    <button id="lang-btn-mobile"
+                        class="flex items-center gap-2 w-full px-4 py-2 hover:text-white focus:outline-none transition">
+                        <!-- Globe Icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.05 12h19.9M12 2.05v19.9" />
+                        </svg>
+                        <span class="font-medium">Lang</span>
+                        <!-- Dropdown Arrow -->
+                        <svg class="w-4 h-4 ml-1 transition-transform group-hover:rotate-180" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div id="lang-dropdown-mobile" class="hidden group-hover:flex flex-col bg-white/90 backdrop-blur-sm text-[#092940]
+            rounded-lg shadow-lg w-40 mx-4 mt-1 z-50 pointer-events-auto">
+                        <button id="lang-en-m"
+                            class="flex items-center w-full px-4 py-2 hover:bg-[#A7977B] hover:text-black gap-2">
+                            🇺🇸 English
+                        </button>
+                        <button id="lang-ar-m"
+                            class="flex items-center w-full px-4 py-2 hover:bg-[#A7977B] hover:text-black gap-2">
+                            🇸🇦 العربية
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[85vh] flex items-center justify-center text-center text-white">
+        <!-- Background Video -->
+        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+            <source src="./assets/hero-bg.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-3xl px-6">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                Experience Elegance with <span class="text-yellow-400">Gulf Traveler</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-8 leading-relaxed">
+                Gulf Traveler, because every journey deserves to be unforgettable… <br>
+                Discover and book flights, hotels, and holiday packages effortlessly with Gulf Traveler.
+                Your gateway to stress-free travel and unforgettable adventures starts here.
+            </p>
+            <a href="#services" class="relative inline-block px-6 py-3 font-semibold text-lg rounded-full overflow-hidden
+          border-2 border-[#A7977B] text-[#A7977B] transition-all duration-500 group">
+                <span class="relative z-10 group-hover:text-black transition-colors duration-500">
+                    Discover Elegance
+                </span>
+                <!-- Background fill -->
+                <span class="absolute inset-0 bg-[#A7977B] transform -translate-x-full 
+           group-hover:translate-x-0 transition-transform duration-500"></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-16 bg-[#A7977B]">
+        <div class="container mx-auto px-6">
+            <!-- Section Title -->
+            <h2 class="text-3xl font-bold text-center mb-12 text-[#092940]">About Gulf Traveler</h2>
+
+            <!-- Content -->
+            <div class="flex flex-col md:flex-row items-center gap-12">
+
+                <!-- Left: Image -->
+                <div class="w-full md:w-1/2">
+                    <img src="./assets/about-us-img.png" alt="Gulf Traveler Luxury Car" class="rounded-2xl shadow-lg">
+                </div>
+
+                <!-- Right: Text -->
+                <div class="w-full md:w-1/2 space-y-4 text-[#092940]">
+                    <h3 class="text-2xl font-semibold">Uncompromised Luxury</h3>
+                    <p>
+                        Gulf Traveler is Saudi Arabia’s premier chauffeur service, from basic airport transfers to more
+                        complex travel arrangements, Gulf Traveler is your one-stop-shop for executive transportation
+                        in the Middle East.
+                    </p>
+                    <p>
+                        Gulf Traveler’s mission is to provide the best chauffeured service in Saudi Arabia with no
+                        compromises.
+                        Our chauffeurs are local citizens who operate in their cities of residence. Each of our
+                        chauffeurs
+                        are trained to the highest international standards. Our vehicles are the latest model S-Class,
+                        V-Class, GMC SUVs.
+                    </p>
+                    <p>
+                        Gulf Traveler understands that traveling to the Middle East can be a daunting task and your
+                        executives
+                        will be operating several time zones’ difference in a very different culture. Gulf Traveler can
+                        support
+                        you by arranging all the travel arrangement needs in the Middle East.
+                    </p>
+                    <p>
+                        Gulf Traveler is not only the best executive chauffeur company but we are also a licensed travel
+                        agency,
+                        able to support your team as you prepare for your visit to Saudi Arabia and other Gulf
+                        Countries.
+                        Our 24/7 team can support your team across time zones in each Gulf country.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background: #fff; padding: 60px 0;">
+        <div class="container">
+            <h2
+                style="text-align: center; font-size: 2.5rem; margin-bottom: 40px; font-family: system-ui; color: #333;">
+                Our Services
+            </h2>
+
+            <!-- Slider Wrapper -->
+            <div class="slider-container">
+
+                <div class="slide">
+
+                    <div class="item relative rounded-2xl overflow-hidden">
+                        <!-- Background video -->
+                        <video autoplay muted loop playsinline
+                            class="absolute inset-0 w-full h-full object-cover rounded-2xl">
+                            <source src="./assets/chauffeur-service.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Dark overlay -->
+                        <div class="absolute inset-0 bg-black/50 z-10 rounded-2xl"></div>
+
+                        <!-- Content -->
+                        <div class="content relative z-20 p-6">
+                            <div class="name text-2xl font-bold text-white mb-2">Chauffeur Service</div>
+                            <div class="des text-white mb-4">
+                                Experience premium chauffeur services tailored to your needs. Whether it’s
+                                seamless airport transfers, luxurious city tours, or business travel, our professional
+                                drivers ensure safety, punctuality, and comfort. Choose from flexible options including
+                                trip services, hourly bookings, or full-day hires. Enjoy every journey in style with
+                                Gulf Traveler.
+                            </div>
+                            <a href="chauffeur-service.html" class="relative inline-block px-6 py-3 font-semibold text-lg rounded-full overflow-hidden
+                  border-2 border-[#A7977B] text-[#A7977B] transition-all duration-500 group">
+                                <span class="relative z-10 group-hover:text-black transition-colors duration-500">
+                                    See More
+                                </span>
+                                <span class="absolute inset-0 bg-[#A7977B] transform -translate-x-full 
+                        group-hover:translate-x-0 transition-transform duration-500"></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="item relative rounded-2xl overflow-hidden">
+                        <!-- Video Background -->
+                        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+                            <source src="./assets/travel-mngt.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+
+                        <!-- Dark Overlay -->
+                        <div class="absolute inset-0 bg-black/50 z-10"></div>
+
+                        <!-- Content -->
+                        <div class="content relative z-20 p-6 text-white">
+                            <div class="name text-2xl font-bold mb-2">Travel Management</div>
+                            <div class="des mb-4">
+                                Streamline your journeys with our comprehensive travel management
+                                solutions. From planning itineraries to coordinating transportation,
+                                we take the hassle out of your travel experience. Ideal for businesses
+                                or individuals, our services ensure efficiency, cost savings, and a
+                                flawless experience.
+                            </div>
+                            <a href="travel-mngt.html" class="relative inline-block px-6 py-3 font-semibold text-lg rounded-full overflow-hidden
+           border-2 border-[#A7977B] text-[#A7977B] transition-all duration-500 group">
+                                <span class="relative z-10 group-hover:text-black transition-colors duration-500">
+                                    See More
+                                </span>
+                                <span class="absolute inset-0 bg-[#A7977B] transform -translate-x-full 
+            group-hover:translate-x-0 transition-transform duration-500"></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="item relative rounded-2xl overflow-hidden">
+                        <!-- Background video -->
+                        <video autoplay muted loop playsinline
+                            class="absolute inset-0 w-full h-full object-cover rounded-2xl">
+                            <source src="./assets/close-protect.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Dark overlay -->
+                        <div class="absolute inset-0 bg-black/50 z-10 rounded-2xl"></div>
+
+                        <!-- Content -->
+                        <div class="content relative z-20 p-6">
+                            <div class="name text-2xl font-bold text-white mb-2">Close Protection</div>
+                            <div class="des text-white mb-4">
+                                Your safety is our top priority with Gulf Traveler’s professional close
+                                protection services. Our highly trained bodyguards provide discreet and dependable
+                                security tailored to your needs. Trust Gulf Traveler to safeguard your well-being.
+                            </div>
+                            <a href="close-protect.html" class="relative inline-block px-6 py-3 font-semibold text-lg rounded-full overflow-hidden
+                  border-2 border-[#A7977B] text-[#A7977B] transition-all duration-500 group">
+                                <span class="relative z-10 group-hover:text-black transition-colors duration-500">
+                                    See More
+                                </span>
+                                <span class="absolute inset-0 bg-[#A7977B] transform -translate-x-full 
+                        group-hover:translate-x-0 transition-transform duration-500"></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="item relative rounded-2xl overflow-hidden">
+                        <!-- Background video -->
+                        <video autoplay muted loop playsinline
+                            class="absolute inset-0 w-full h-full object-cover rounded-2xl">
+                            <source src="./assets/event-mngt.mp4" type="video/mp4">
+                        </video>
+
+                        <!-- Dark overlay -->
+                        <div class="absolute inset-0 bg-black/50 z-10 rounded-2xl"></div>
+
+                        <!-- Content -->
+                        <div class="content relative z-20 p-6">
+                            <div class="name text-2xl font-bold text-white mb-2">Event Management</div>
+                            <div class="des text-white mb-4">
+                                Make your events unforgettable with Gulf Traveler’s expert event
+                                management services. From corporate gatherings to private celebrations, we handle every
+                                detail with precision and creativity. Our dedicated team transforms your vision into
+                                reality.
+                            </div>
+                            <a href="event-mngt.html" class="relative inline-block px-6 py-3 font-semibold text-lg rounded-full overflow-hidden
+                  border-2 border-[#A7977B] text-[#A7977B] transition-all duration-500 group">
+                                <span class="relative z-10 group-hover:text-black transition-colors duration-500">
+                                    See More
+                                </span>
+                                <span class="absolute inset-0 bg-[#A7977B] transform -translate-x-full 
+                        group-hover:translate-x-0 transition-transform duration-500"></span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slider Buttons -->
+                <div class="button">
+                    <button class="prev"><i class="fa-solid fa-arrow-left"></i></button>
+                    <button class="next"><i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Operational Sites Section -->
+    <section id="operational-sites" class="py-16 bg-[#A7977B]">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white text-center mb-8">
+                Our Operational Sites
+            </h2>
+            <!-- Map Container -->
+            <div class="flex justify-center">
+                <div id="leaflet-map" class="w-full sm:w-[600px] md:w-[800px] lg:w-[1000px] h-[400px] rounded-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#092940] text-white py-12">
+        <div class="container mx-auto px-4">
+
+            <!-- Top Section: Logo + Contact + Links + Services -->
+            <div class="flex flex-wrap md:flex-nowrap justify-start items-start gap-8 py-10">
+
+                <!-- Column 1: Logo + Newsletter -->
+                <div class="flex-1 min-w-[250px] flex flex-col gap-4">
+                    <img src="https://gulftravy.com/wp-content/uploads/2025/02/logo-white-1.png" alt="logo"
+                        class="w-16 h-auto">
+                    <form class="flex gap-2 mt-4">
+                        <input type="email" placeholder="Enter your email" class="w-64 px-4 py-2 rounded-md text-black">
+                        <button type="submit" class="px-4 py-2 bg-[#A7977B] text-white rounded-md">Submit</button>
+                    </form>
+                </div>
+
+                <!-- Columns 2-4 wrapped in a div with margin-left -->
+                <div class="flex gap-12"> <!-- gap-12 pushes columns to the right relative to the logo -->
+
+                    <!-- Column 2: Contact Info -->
+                    <div class="flex-1 min-w-[180px] flex flex-col justify-start">
+                        <span class="font-semibold text-lg mb-1">Contact</span>
+                        <span>+966 50 367 0676</span>
+                        <span>Contact@gulftravy.com</span>
+                        <span>Building 7, Business Gate Riyadh City, Saudi Arabia</span>
+                    </div>
+
+                    <!-- Column 3: Links -->
+                    <div class="flex-1 min-w-[150px]">
+                        <h4 class="text-white font-semibold mb-3">Links</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#" class="text-white hover:text-[#A7977B]">Home</a></li>
+                            <li><a href="#" class="text-white hover:text-[#A7977B]">About Us</a></li>
+                            <li><a href="contact-us.html" class="text-white hover:text-[#A7977B]">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Our Services -->
+                    <div class="flex-1 min-w-[180px]">
+                        <h4 class="text-white font-semibold mb-3">Our Services</h4>
+                        <ul class="space-y-2">
+                            <li><a href="chauffeur-service.html" class="text-white hover:text-[#A7977B]">Chauffeur
+                                    Service</a></li>
+                            <li><a href="travel-mngt.html" class="text-white hover:text-[#A7977B]">Travel
+                                    Management</a></li>
+                            <li><a href="close-protect.html" class="text-white hover:text-[#A7977B]">Close
+                                    Protection</a>
+                            </li>
+                            <li><a href="event-mngt.html" class="text-white hover:text-[#A7977B]">Event Management</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom Section: Social & Copyright -->
+            <div
+                class="flex flex-col md:flex-row justify-between items-center mt-10 border-t border-gray-600 pt-6 gap-4">
+
+                <!-- Social Icons -->
+                <ul class="flex space-x-4">
+                    <li>
+                        <a href="#"
+                            class="flex items-center justify-center w-10 h-10 border-2 border-white rounded-full hover:bg-white hover:text-black transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex items-center justify-center w-10 h-10 border-2 border-white rounded-full hover:bg-white hover:text-black transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="flex items-center justify-center w-10 h-10 border-2 border-white rounded-full hover:bg-white hover:text-black transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="container mx-auto flex justify-center">
+                    <p class="text-sm text-white">&copy; 2025 Gulf Travy. All Rights Reserved.</p>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        // Desktop dropdown
+        const servicesBtn = document.getElementById("services-btn");
+        const servicesDropdown = document.getElementById("services-dropdown");
+
+        servicesBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            servicesDropdown.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!servicesDropdown.contains(e.target) && !servicesBtn.contains(e.target)) {
+                servicesDropdown.classList.add("hidden");
+            }
+        });
+
+        // Mobile dropdown
+        const mobileBtn = document.getElementById("mobile-dropdown-btn");
+        const mobileDropdown = document.getElementById("mobile-dropdown");
+
+        mobileBtn.addEventListener("click", () => {
+            mobileDropdown.classList.toggle("hidden");
+        });
+    </script>
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
